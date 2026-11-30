@@ -26,11 +26,7 @@ function install_gui {
 function install_cli {
     install "Vim" "brew install vim"
     git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
-    #function updatevim
-    #    set -lx SHELL (which sh)
-    #    vim +BundleInstall! +BundleClean +all
-    #end
-    #updatevim
+    vim +PluginInstall +qall
 
     ## Python
     install "Python env" "brew install pyenv pyenv-virtualenv direnv"
