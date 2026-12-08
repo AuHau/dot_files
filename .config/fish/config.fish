@@ -5,11 +5,13 @@ abbr -a gpt 'git push; and git push --tags'
 
 # System-wide settings
 set -Ux EDITOR vim
-set -x PAGER '$HOME/.vim/bundle/vimpager/vimpager --no-passthrough'
-set -x pager '$HOME/.vim/bundle/vimpager/vimpager --no-passthrough'
+if test -x $HOME/.vim/bundle/vimpager/vimpager
+    set -x PAGER '$HOME/.vim/bundle/vimpager/vimpager --no-passthrough'
+    set -x pager '$HOME/.vim/bundle/vimpager/vimpager --no-passthrough'
+end
 
 #eval (direnv hook fish)
-direnv hook fish | source
+command -q direnv; and direnv hook fish | source
 
 # My GPG key
 set -x GPG_ME 0x5DF6C83ACFBD5247
@@ -21,9 +23,11 @@ set -gx NVM_SYMLINK_CURRENT true
 fish_add_path ~/.bin
 fish_add_path ~/.local/bin
 
-# GO
-set -gx GOPATH $HOME/go; set -gx GOROOT $HOME/.go; set -gx PATH $GOPATH/bin $PATH; # g-install: do NOT edit, see https://github.com/stefanmaric/g
-alias gv="$GOPATH/bin/g"
+# GO (only where g-install manages it; Dev Containers bring their own Go)
+if test -d $HOME/.go
+    set -gx GOPATH $HOME/go; set -gx GOROOT $HOME/.go; set -gx PATH $GOPATH/bin $PATH; # g-install: do NOT edit, see https://github.com/stefanmaric/g
+    alias gv="$GOPATH/bin/g"
+end
 
 # Secrets
 #source (status dirname)/config.secrets.fish
