@@ -1,13 +1,13 @@
 # This is Git's per-user configuration file.
 [user]
 # Please adapt and uncomment the following lines:
-	name = Adam Uhlíř
-	email = adam@uhlir.dev
-    #signingkey = 6DF6C83ACFBD5247
+	name = Adam Uhlir
+	email = adam.uhlir@satoshilabs.com
+    signingkey = 0x48CE431D7C056D09
 [tag]
 	forceSignAnnotated = true
 [commit]
-    #gpgsign = true
+    gpgsign = true
 [init]
 	defaultBranch = master
 [submodule]

@@ -16,6 +16,11 @@ command -q direnv; and direnv hook fish | source
 # My GPG key
 set -x GPG_ME 0x5DF6C83ACFBD5247
 
+# GPG-Agent
+set -x GPG_TTY (tty)
+set -x SSH_AUTH_SOCK (gpgconf --list-dirs agent-ssh-socket)
+gpgconf --launch gpg-agent
+
 # nvm to alias current version
 set -gx NVM_SYMLINK_CURRENT true
 
